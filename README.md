@@ -35,3 +35,5 @@ with the à or ā button.
 | grave + h / acute + h / h alone | tones 4 / 5 / 6 |
 
 The full rules table is at the bottom of the page.
+
+- Press ▶ Listen to hear the text read by your device's Cantonese text-to-speech voice. If it is silent, open "How to turn on a Cantonese voice" on the page.
