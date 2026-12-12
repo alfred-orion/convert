@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yale and Jyutping converter</title>
-<meta name="claude:search" content="A two-way converter between Cantonese Yale romanization and Jyutping. Type in either box and the other updates live. Tone buttons and a syllable builder let you write accented Yale without a special keyboard. Includes a reference table of the spelling rules.">
+<title>Yale to Jyutping and Jyutping to Yale converter | Cantonese romanization</title>
+<meta name="description" content="Free tool to convert Cantonese Yale romanization to Jyutping and Jyutping to Yale. Add Yale tone marks with on-screen buttons, no special keyboard needed. Works offline.">
+<link rel="canonical" href="https://alfred-orion.github.io/convert/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yale to Jyutping and Jyutping to Yale converter | Cantonese romanization">
+<meta property="og:description" content="Free tool to convert Cantonese Yale romanization to Jyutping and Jyutping to Yale. Add Yale tone marks with on-screen buttons, no special keyboard needed. Works offline.">
+<meta property="og:url" content="https://alfred-orion.github.io/convert/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Yale to Jyutping and Jyutping to Yale converter | Cantonese romanization">
+<meta name="twitter:description" content="Free tool to convert Cantonese Yale romanization to Jyutping and Jyutping to Yale. Add Yale tone marks with on-screen buttons, no special keyboard needed. Works offline.">
+<meta name="theme-color" content="#14254a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314254a'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23e3b341'%3EYJ%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Yale and Jyutping converter", "url": "https://alfred-orion.github.io/convert/", "description": "Convert Cantonese Yale romanization to Jyutping and Jyutping to Yale, with on-screen tone mark buttons.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": ["en", "yue"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Yale romanization?", "acceptedAnswer": {"@type": "Answer", "text": "Yale is a way of writing Cantonese sounds with the Latin alphabet. It was developed at Yale University in the 1950s and 1960s. It shows the six tones with accent marks and the letter h, and many textbooks and dictionaries use it."}}, {"@type": "Question", "name": "What is Jyutping?", "acceptedAnswer": {"@type": "Answer", "text": "Jyutping (粵拼, jyut6 ping3) is the Cantonese romanization published by the Linguistic Society of Hong Kong in 1993. It shows tones with the numbers 1 to 6. Many dictionaries, input methods and course books use it today."}}, {"@type": "Question", "name": "Why are Hong Kong names spelled differently from Jyutping?", "acceptedAnswer": {"@type": "Answer", "text": "Hong Kong place names, street signs and personal names use the Hong Kong Government Cantonese Romanisation, which grew out of spellings used since the 1800s. It has no tone marks, and many of its spellings are close to Yale: both write y where Jyutping writes j, ch where Jyutping writes c, and eu where Jyutping writes oe. For example, 梁 is Leung in a Hong Kong name, Lèuhng in Yale and loeng4 in Jyutping. Knowing Yale helps a Jyutping reader see how Hong Kong names and signs connect to the sounds."}}, {"@type": "Question", "name": "How do I type Yale tone marks without a special keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Type the syllable in the Yale box, then press one of the tone buttons above the box. You can also type the tone number right after the syllable: sik6 becomes sihk, and saam1 becomes sāam. The Build a syllable panel lets you make a syllable by clicking."}}, {"@type": "Question", "name": "How are tones 4, 5 and 6 shown in Yale?", "acceptedAnswer": {"@type": "Answer", "text": "Yale adds the letter h after the vowels for the low tones: grave + h for tone 4 (sàhm), acute + h for tone 5 (sáhm), and h alone for tone 6 (sahm)."}}, {"@type": "Question", "name": "Can I use the converter offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The page is one file with nothing to download from other sites. Save the page in your browser and open the saved file at any time, with no internet connection."}}]}]</script>
 <style>
 /* VOICE: a quiet classroom tool, clear and quick.
    IDEA: a formal handout: navy band, gold marks, then the work.
@@ -19,6 +30,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans","
 .top{background:var(--red);color:#fff;padding-bottom:clamp(18px,2.5vw,28px)}
 .top h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}
 .top p{margin:8px 0 0;max-width:68ch;opacity:.92}
+.top .zh{margin-top:4px;font-size:18px;opacity:1}
+.faq h3{font-size:18px;margin:18px 0 4px}.faq p{margin:0;max-width:70ch}
 .wrap{max-width:1240px;margin:0 auto}
 .panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .pane{display:flex;flex-direction:column;gap:8px}
@@ -68,7 +81,8 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 <body>
 <header class="band top"><div class="wrap">
 <h1>Yale and Jyutping converter</h1>
-<p>Type in either box and the other box updates. To add Yale tone marks, type a syllable and press a tone button, or type its tone number (1 to 6) right after it.</p>
+<p class="zh" lang="zh-HK">耶魯拼音 (je4 lou5 ping3 jam1) ⇄ 粵拼 (jyut6 ping3) 轉換 (zyun2 wun6)</p>
+<p>Convert Cantonese romanization both ways: Yale to Jyutping and Jyutping to Yale. Type in either box and the other box updates. To add Yale tone marks, type a syllable and press a tone button, or type its tone number (1 to 6) right after it.</p>
 </div></header>
 
 <main>
@@ -103,6 +117,27 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 <div class="acts"><button id="addY" class="pri">Add to Yale box</button><button id="addJ">Add to Jyutping box</button></div></div>
 </div></section>
 
+<section class="band faq"><div class="wrap">
+<h2 class="sec">Questions about Yale and Jyutping</h2>
+<h3>What is Yale romanization?</h3>
+<p>Yale is a way of writing Cantonese sounds with the Latin alphabet. It was developed at Yale University in the 1950s and 1960s. It shows the six tones with accent marks and the letter h, and many textbooks and dictionaries use it.</p>
+<h3>What is Jyutping?</h3>
+<p>Jyutping (<span lang="zh-HK">粵拼</span>, jyut6 ping3) is the Cantonese romanization published by the Linguistic Society of Hong Kong in 1993. It shows tones with the numbers 1 to 6. Many dictionaries, input methods and course books use it today.</p>
+<h3>Why are Hong Kong names spelled differently from Jyutping?</h3>
+<p>Hong Kong place names, street signs and personal names use the Hong Kong Government Cantonese Romanisation, which grew out of spellings used since the 1800s. It has no tone marks, and many of its spellings are close to Yale: both write y where Jyutping writes j, ch where Jyutping writes c, and eu where Jyutping writes oe. For example, <span lang="zh-HK">梁</span> is Leung in a Hong Kong name, Lèuhng in Yale and loeng4 in Jyutping. Knowing Yale helps a Jyutping reader see how Hong Kong names and signs connect to the sounds.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Chinese</th><th>Hong Kong spelling</th><th>Yale</th><th>Jyutping</th></tr></thead><tbody>
+<tr><td lang="zh-HK">梁</td><td>Leung</td><td>Lèuhng</td><td>loeng4</td></tr>
+<tr><td lang="zh-HK">楊</td><td>Yeung</td><td>Yèuhng</td><td>joeng4</td></tr>
+<tr><td lang="zh-HK">元朗</td><td>Yuen Long</td><td>Yùhnlóhng</td><td>jyun4 long5</td></tr>
+<tr><td lang="zh-HK">長洲</td><td>Cheung Chau</td><td>Chèuhngjāu</td><td>coeng4 zau1</td></tr>
+</tbody></table></div>
+<h3>How do I type Yale tone marks without a special keyboard?</h3>
+<p>Type the syllable in the Yale box, then press one of the tone buttons above the box. You can also type the tone number right after the syllable: sik6 becomes sihk, and saam1 becomes sāam. The Build a syllable panel lets you make a syllable by clicking.</p>
+<h3>How are tones 4, 5 and 6 shown in Yale?</h3>
+<p>Yale adds the letter h after the vowels for the low tones: grave + h for tone 4 (sàhm), acute + h for tone 5 (sáhm), and h alone for tone 6 (sahm).</p>
+<h3>Can I use the converter offline?</h3>
+<p>Yes. The page is one file with nothing to download from other sites. Save the page in your browser and open the saved file at any time, with no internet connection.</p>
+</div></section>
 <section class="band"><div class="wrap">
 <details id="rules"><summary>Spelling rules used</summary>
 <h3>Tones</h3>
@@ -131,6 +166,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 </details>
 </div></section>
 </main>
+<noscript><p class="band">This converter needs JavaScript. Please turn it on in your browser.</p></noscript>
 <div class="toast" id="toast">Copied</div>
 
 <script>
@@ -312,8 +348,7 @@ fromY();renderB();
 }
 }
 </script>
-<!-- Visit counter (GoatCounter, no cookies). To turn it on, replace YOURCODE with your GoatCounter site code and remove the two comment lines around the script.
-<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
--->
+<!-- Visit counter (GoatCounter, no cookies) -->
+<script data-goatcounter="https://ameliakitada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
